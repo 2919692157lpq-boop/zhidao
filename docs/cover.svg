@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-label="ZHIDAO 智道，开放算法与设计">
+<defs>
+<pattern id="paper" width="31" height="23" patternUnits="userSpaceOnUse"><path d="M1 4h6m8 8h10m-21 6h8" stroke="#9a8159" stroke-width=".6" opacity=".14"/></pattern>
+<radialGradient id="fog"><stop stop-color="#49665a" stop-opacity=".13"/><stop offset="1" stop-color="#49665a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="960" height="280" fill="#f6f3eb"/><rect width="960" height="280" fill="url(#paper)"/><ellipse cx="719" cy="145" rx="245" ry="135" fill="url(#fog)"/>
+<rect x="18" y="16" width="924" height="248" rx="8" fill="none" stroke="#a8834c"/><rect x="24" y="22" width="912" height="236" rx="5" fill="none" stroke="#c5a065" opacity=".45"/>
+<path d="M54 54h129M54 226h423" stroke="#9a8159" opacity=".7"/>
+<text x="55" y="81" font-family="Georgia,serif" font-size="15" letter-spacing="6" fill="#795931">OPEN ENGINEERING DEMO</text>
+<text x="53" y="162" font-family="Georgia,Songti SC,serif" font-size="80" letter-spacing="9" fill="#1b3b32">ZHIDAO</text>
+<text x="57" y="204" font-family="system-ui,sans-serif" font-size="16" letter-spacing="3" fill="#394e41">ALGORITHMS / EVIDENCE / DESIGN</text>
+<g fill="none" stroke="#a8834c"><circle cx="757" cy="140" r="99"/><circle cx="757" cy="140" r="89" opacity=".6" stroke-dasharray="1 7"/><circle cx="757" cy="140" r="74" opacity=".35"/><path d="M641 140h16m200 0h16M757 23v15m0 203v16"/></g>
+<g stroke="#1b3b32" stroke-width="6" stroke-linecap="round"><path d="M725 97h64M725 114h26m12 0h26M725 131h64M725 148h26m12 0h26M725 165h26m12 0h26M725 182h64"/></g>
+<rect x="849" y="204" width="48" height="31" rx="2" fill="none" stroke="#a83425" stroke-width="2"/><text x="863" y="225" font-size="14" font-family="Georgia,serif" fill="#a83425">01</text>
+</svg>

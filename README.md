@@ -1,17 +1,57 @@
-# 智道 · 开源演示
+<div align="center">
 
-> 从一签、一卦、一场梦开始。
+<img src="docs/cover.svg" alt="智道 ZHIDAO，算法、证据与新中式交互" width="880">
 
-这是智道的独立静态演示，不是课堂服务器的完整镜像。打开 [在线演示](https://2919692157lpq-boop.github.io/zhidao/) 即可体验。
+# 智道 · 开放技术展台
 
-| 体验 | 实现 |
-| --- | --- |
-| 日期日签 | 使用项目日签模块的无历法依赖路径；同日可复现，数值仅用于体验，不作个性化判断。 |
-| 铜钱起卦 | 浏览器 Web Crypto 随机数模拟三钱六投；按自下而上的爻序查本卦，有动爻时查变卦。 |
-| 梦境意象检索 | 只用智道原创场景，拆分动作和结果，保留命中片段；不冒称典籍原文，也不调用大模型。 |
+**从一签、一卦、一场梦开始。** 一个把传统文化体验拆解成可检查算法、可复现测试和可落地设计的项目。
 
-卦序、卦名和投掷法的参考链接见 [fusion-yijing.js](fusion-yijing.js) 的注释；卦名是传统术语，提示语为项目自写。未发布合作站词库、古籍扫描件、掌纹模型、服务端模型接口、账户、日志或部署配置。
+[**打开在线演示 ↗**](https://2919692157lpq-boop.github.io/zhidao/) · [架构与验证](docs/architecture.md) · [技术原理](docs/algorithms.md) · [提示词工程](docs/prompt-engineering.md) · [艺术规范](docs/art-direction.md) · [English](README.en.md)
 
-本地用任意静态服务器打开，例：`python -m http.server 8000`，访问 http://localhost:8000/。算法回归测试：Node.js 20+ 执行 `node --test algorithms.test.mjs`。
+</div>
 
-代码按 MIT 许可公开。网站标识和外部资料不因在文中提及而获授权。全部解读仅作传统文化和民俗娱乐参考。
+## 先玩一分钟
+
+1. **日期日签**：反复选择同一天，看分数怎样复现。这是演示指数，不是个人运势。
+2. **铜钱起卦**：投六次，看爻序怎样由下至上组成卦，以及哪条动爻改变了结果。
+3. **梦境意象**：对比「包找回了」与「包没找回」。只差一个字，命中的条目和依据就不同。
+
+演示免登录、在浏览器内运行，不请求大模型或上传输入。**这个仓库是独立演示和工程笔记，不是课堂版源码镜像。**
+
+## 一条引用，怎么证明它来自本轮？
+
+程序先用梦境的动作和结局检索相应条目，写作只读本轮证据，校验器再核对编号和引文。即使编号在库里真实存在，只要不是**本轮**的命中，就不展示该草稿。
+
+```bash
+node examples/run-reading-lab.mjs
+```
+
+五个合成案例，包含结局反转、无命中、错用其他轮次的编号、篡改引文；不花 API 额度。[看流程图和预期结果](docs/architecture.md)。架构与验证思路参考 [ZhiMing](https://github.com/stanGSA/ZhiMing)，未移植其源码。
+
+## 技术地图
+
+| 想了解什么 | 从哪里读 | 能亲手验证什么 |
+| --- | --- | --- |
+| 日期如何得到稳定日签 | [日期与日签](docs/algorithms.md#日期日签) · [实现](daily-basis.js) | 同一输入可复现；非法日期不会生成结果 |
+| 三枚硬币如何组成六十四卦 | [铜钱与变爻](docs/algorithms.md#铜钱起卦) · [实现](fusion-yijing.js) | 六个爻从下往上；只翻动爻 |
+| 梦境如何匹配到依据 | [意象与动作](docs/algorithms.md#梦境意象) · [实现](dream-demo.mjs) | 肯定、否定和未匹配不能混为一谈 |
+| 随机数如何兼顾公平与复现 | [随机数实验](docs/algorithms.md#随机数实验) · [代码](examples/random-lab.mjs) | 对照拒绝采样和固定种子；区分用途 |
+| 模型怎样引用依据而不是编典籍 | [提示词工程](docs/prompt-engineering.md) · [公开提示词](examples/dream-prompt.md) · [可运行校验](examples/reading-pipeline.mjs) | 用虚构案例验结构、引文和无命中分支 |
+| 宣纸、墨绿、朱砂怎样变成界面 | [艺术与交互规范](docs/art-direction.md) · [样式](style.css) | 手机、夜览、键盘、减少动态效果 |
+
+## 本地运行
+
+需要 Node.js 20+ 跑测试；在线演示不需要安装。
+
+```bash
+git clone https://github.com/2919692157lpq-boop/zhidao.git
+cd zhidao
+node --test algorithms.test.mjs examples/*.test.mjs
+python -m http.server 8000
+```
+
+打开 http://localhost:8000/ 。三个现有演示和独立教学实验有不同的运行边界，详见上表。欢迎 [开 Issue](https://github.com/2919692157lpq-boop/zhidao/issues/new) 提交一个能复现的例子，或参照 [贡献指引](CONTRIBUTING.md)。如果觉得有用，可以点 Star 收藏。
+
+## 公开范围
+
+MIT 许可覆盖仓库原创代码和文档；不包含课堂后端、API 密钥、用户记录、合作词库、典籍扫描件、掌纹模型或部署配置。提示词是可分享的教学版本，不等于线上完整提示词。传统术语和算法参考见源码及技术文档。不把民俗娱乐结果当成事实预测、医学判断或重大决策依据。
